@@ -1,0 +1,450 @@
+/* =========================================================
+   BOISEANE — Feuille de style principale
+   Toutes les couleurs sont regroupées ici : change-les
+   une fois et tout le site suit.
+   ========================================================= */
+:root {
+  --creme:      #f5efe6;   /* fond clair, couleur bois brut poncé */
+  --sable:      #e8dccb;
+  --chene:      #b07d4f;   /* bois doré, couleur d'accent */
+  --noyer:      #5a3b26;   /* bois foncé */
+  --ebene:      #2a1e16;   /* texte principal, presque noir */
+
+  --police-titre: "Cormorant Garamond", Georgia, serif;
+  --police-texte: "Inter", system-ui, sans-serif;
+
+  --transition: cubic-bezier(.65, 0, .35, 1); /* courbe d'animation douce */
+}
+
+/* ---------- Bases ---------- */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--police-texte);
+  background: var(--creme);
+  color: var(--ebene);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- Rideau de transition entre pages ---------- */
+.rideau {
+  position: fixed;
+  inset: 0;
+  background: var(--noyer);
+  z-index: 100;
+  transform: scaleY(1);          /* au chargement : rideau fermé... */
+  transform-origin: top;
+  transition: transform .7s var(--transition);
+  pointer-events: none;
+}
+body.charge .rideau { transform: scaleY(0); }          /* ...puis il s'ouvre */
+body.sortie .rideau { transform: scaleY(1); transform-origin: bottom; } /* il se referme quand on change de page */
+
+/* ---------- En-tête / menu ---------- */
+.entete {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem 5vw;
+  z-index: 50;
+  transition: background .4s, padding .4s, box-shadow .4s;
+}
+/* Quand on a défilé un peu : le menu devient opaque et plus fin */
+.entete.reduit {
+  background: rgba(245, 239, 230, .92);
+  backdrop-filter: blur(8px);
+  padding: .9rem 5vw;
+  box-shadow: 0 1px 0 rgba(42, 30, 22, .08);
+}
+
+.logo {
+  font-family: var(--police-titre);
+  font-size: 1.8rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+}
+
+.menu { display: flex; gap: 2rem; }
+
+.menu a {
+  position: relative;
+  font-size: .95rem;
+  letter-spacing: .04em;
+  padding: .3rem 0;
+}
+/* Petit trait qui se dessine sous le lien au survol */
+.menu a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--chene);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform .4s var(--transition);
+}
+.menu a:hover::after,
+.menu a.actif::after { transform: scaleX(1); transform-origin: left; }
+
+/* Bouton "Mon compte" dans le menu : en forme de pilule */
+.menu a.menu-compte {
+  border: 1px solid var(--ebene);
+  border-radius: 50px;
+  padding: .3rem 1rem;
+  transition: background .3s, color .3s;
+}
+.menu a.menu-compte::after { display: none; }
+.menu a.menu-compte:hover,
+.menu a.menu-compte.actif { background: var(--ebene); color: var(--creme); }
+
+/* Burger (caché sur ordinateur) */
+.burger {
+  display: none;
+  background: none;
+  border: 0;
+  width: 32px; height: 20px;
+  position: relative;
+  cursor: pointer;
+  z-index: 60;
+}
+.burger span {
+  position: absolute;
+  left: 0; width: 100%; height: 2px;
+  background: var(--ebene);
+  transition: transform .4s var(--transition), top .4s;
+}
+.burger span:nth-child(1) { top: 4px; }
+.burger span:nth-child(2) { top: 14px; }
+/* Burger ouvert : les deux traits forment une croix */
+.menu-ouvert .burger span:nth-child(1) { top: 9px; transform: rotate(45deg); }
+.menu-ouvert .burger span:nth-child(2) { top: 9px; transform: rotate(-45deg); }
+
+/* ---------- Héros ---------- */
+.heros {
+  position: relative;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 6rem 1rem 4rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 40%, var(--creme) 0%, var(--sable) 100%);
+}
+
+/* Les veines du bois : des traits qui se dessinent lentement */
+.veines {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+}
+.veines path {
+  fill: none;
+  stroke: var(--chene);
+  stroke-width: 1;
+  opacity: .35;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  animation: dessiner 3.5s var(--transition) forwards, onduler 12s ease-in-out infinite alternate;
+}
+/* Chaque veine démarre un peu après la précédente */
+.veines path:nth-child(2) { animation-delay: .2s, 0s; }
+.veines path:nth-child(3) { animation-delay: .4s, 0s; }
+.veines path:nth-child(4) { animation-delay: .6s, 0s; }
+.veines path:nth-child(5) { animation-delay: .8s, 0s; }
+.veines path:nth-child(6) { animation-delay: 1s,  0s; }
+
+@keyframes dessiner { to { stroke-dashoffset: 0; } }
+@keyframes onduler  { to { transform: translateY(20px); } }
+
+.heros-contenu { position: relative; max-width: 800px; }
+
+.sur-titre {
+  text-transform: uppercase;
+  letter-spacing: .25em;
+  font-size: .8rem;
+  color: var(--noyer);
+  margin-bottom: 1rem;
+}
+
+.titre-anime {
+  display: block;
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(4rem, 14vw, 10rem);
+  line-height: 1;
+  color: var(--ebene);
+  margin-bottom: .8rem;
+}
+/* Sous-titre du métier, sous "Boiseane" */
+.titre-metier {
+  display: block;
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 3.5vw, 2.4rem);
+  color: var(--chene);
+  margin-bottom: 1.8rem;
+}
+/* Chaque lettre (créée par le JS) monte doucement */
+.titre-anime .lettre {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(60%);
+  transition: opacity .8s, transform .8s var(--transition);
+}
+body.charge .titre-anime .lettre { opacity: 1; transform: none; }
+
+.accroche {
+  font-size: 1.1rem;
+  color: var(--noyer);
+  margin-bottom: 2.5rem;
+}
+
+/* Éléments qui apparaissent au chargement */
+.apparait {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 1s, transform 1s var(--transition);
+}
+body.charge .apparait { opacity: 1; transform: none; }
+body.charge .sur-titre.apparait { transition-delay: .5s; }
+body.charge .titre-metier.apparait { transition-delay: 1.2s; }
+body.charge .accroche.apparait  { transition-delay: 1.5s; }
+/* 3 délais = couleur (immédiate), opacité, position */
+body.charge .bouton.apparait    { transition-delay: 0s, 1.7s, 1.7s; }
+
+/* Bouton */
+.bouton {
+  display: inline-block;
+  padding: 1rem 2.2rem;
+  border: 1px solid var(--ebene);
+  border-radius: 50px;
+  font-size: .9rem;
+  letter-spacing: .05em;
+  position: relative;
+  overflow: hidden;
+  z-index: 0;
+}
+/* Fond qui remplit le bouton au survol */
+.bouton::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ebene);
+  transform: translateY(101%);
+  transition: transform .5s var(--transition);
+  z-index: -1;
+}
+.bouton:hover { color: var(--creme); }
+.bouton:hover::before { transform: none; }
+.bouton { transition: color .5s, opacity 1s, transform 1s var(--transition); }
+
+/* Indicateur "défiler vers le bas" */
+.defiler {
+  position: absolute;
+  bottom: 2rem; left: 50%;
+  width: 1px; height: 60px;
+  background: rgba(42, 30, 22, .15);
+  overflow: hidden;
+}
+.defiler span {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 40%;
+  background: var(--noyer);
+  animation: goutte 2s ease-in-out infinite;
+}
+@keyframes goutte {
+  from { transform: translateY(-100%); }
+  to   { transform: translateY(250%); }
+}
+
+/* ---------- Section entrées ---------- */
+.entrees { padding: 8rem 5vw 4rem; }
+
+.titre-section {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  text-align: center;
+}
+
+/* ---------- Panneaux plein écran (un par catégorie) ---------- */
+.panneau {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 85vh;
+  padding: 6rem 8vw;
+  overflow: hidden;
+  color: var(--creme);
+  isolation: isolate;          /* les calques restent dans le panneau */
+}
+.panneau--droite { justify-content: flex-end; text-align: right; }
+
+/* Calque 1 : le fond (photo si --image est défini, sinon fond bois) */
+.panneau-fond {
+  position: absolute;
+  inset: -5%;                  /* un peu plus grand pour l'effet de zoom */
+  z-index: -2;
+  background:
+    var(--image, none) center / cover no-repeat,
+    /* fausses veines de bois faites en CSS pur */
+    repeating-linear-gradient(175deg, rgba(0,0,0,.06) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(178deg, rgba(255,255,255,.04) 0 1px, transparent 1px 40px),
+    linear-gradient(135deg, var(--teinte-claire), var(--teinte-foncee));
+  transform: scale(1);
+  transition: transform 1.4s var(--transition);
+}
+.panneau:hover .panneau-fond { transform: scale(1.06); }
+
+/* Calque 2 : l'overlay sombre, qui s'éclaircit au survol */
+.panneau-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(20,14,10,.75) 0%, rgba(20,14,10,.25) 70%);
+  transition: opacity .8s var(--transition);
+}
+.panneau--droite .panneau-overlay {
+  background: linear-gradient(270deg, rgba(20,14,10,.75) 0%, rgba(20,14,10,.25) 70%);
+}
+.panneau:hover .panneau-overlay { opacity: .6; }
+
+/* Teintes de chaque panneau (utilisées quand il n'y a pas de photo) */
+.panneau--chene       { --teinte-claire: #c79a68; --teinte-foncee: #7a5232; }
+.panneau--noyer       { --teinte-claire: #7b5439; --teinte-foncee: #3b2618; }
+.panneau--olivier     { --teinte-claire: #b9a27a; --teinte-foncee: #6b5a3c; }
+.panneau--chataignier { --teinte-claire: #a8703f; --teinte-foncee: #5c3a1e; }
+.panneau--ebene       { --teinte-claire: #4a382c; --teinte-foncee: #1c140e; }
+
+/* Calque 3 : le texte */
+.panneau-contenu { max-width: 520px; }
+
+.panneau-num {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: 1.3rem;
+  color: #e9c79b;
+}
+.panneau h3 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(3rem, 8vw, 6rem);
+  line-height: 1;
+  margin: .5rem 0 1.5rem;
+}
+.panneau p {
+  font-size: 1.05rem;
+  opacity: .85;
+  margin-bottom: 2rem;
+}
+
+.panneau-lien {
+  display: inline-flex;
+  gap: .6rem;
+  padding-bottom: .3rem;
+  border-bottom: 1px solid rgba(245,239,230,.5);
+  letter-spacing: .05em;
+  font-size: .9rem;
+  text-transform: uppercase;
+}
+.panneau-lien .fleche { transition: transform .4s var(--transition); }
+.panneau:hover .panneau-lien .fleche { transform: translateX(8px); }
+
+/* ---------- Citation ---------- */
+.citation {
+  background: var(--noyer);
+  color: var(--creme);
+  padding: 7rem 5vw;
+  text-align: center;
+}
+/* Texte de présentation, au-dessus de la citation (même bloc) */
+.citation .presentation {
+  max-width: 760px;
+  margin: 0 auto 3rem;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  opacity: .85;
+}
+/* Petit trait bois entre la présentation et la citation */
+.citation .presentation::after {
+  content: "";
+  display: block;
+  width: 60px; height: 1px;
+  margin: 3rem auto 0;
+  background: #e9c79b;
+}
+.citation blockquote {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  max-width: 900px;
+  margin: 0 auto;
+  line-height: 1.3;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 2rem 5vw;
+  text-align: center;
+  font-size: .85rem;
+  color: var(--noyer);
+}
+
+/* ---------- Apparition au défilement ---------- */
+/* Le JS ajoute la classe "visible" quand l'élément entre à l'écran */
+.revele {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity .9s, transform .9s var(--transition);
+}
+.revele.visible { opacity: 1; transform: none; }
+/* ---------- Mobile ---------- */
+/* 900px : en dessous, les liens ne tiennent plus sur une ligne → burger */
+@media (max-width: 900px) {
+  .burger { display: block; }
+
+  /* Le menu devient un panneau plein écran */
+  .menu {
+    position: fixed;
+    inset: 0;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+    background: var(--creme);
+    clip-path: circle(0% at calc(100% - 3rem) 2.5rem);
+    transition: clip-path .7s var(--transition);
+  }
+  .menu a { font-family: var(--police-titre); font-size: 2.4rem; }
+  .menu-ouvert .menu { clip-path: circle(150% at calc(100% - 3rem) 2.5rem); }
+
+  .menu a.menu-compte { border: 0; padding: 0; }
+  .menu a.menu-compte:hover,
+  .menu a.menu-compte.actif { background: none; color: var(--chene); }
+
+  .panneau { min-height: 70vh; padding: 5rem 1.5rem; }
+  .panneau--droite { justify-content: flex-start; text-align: left; }
+  .panneau-overlay,
+  .panneau--droite .panneau-overlay { background: rgba(20,14,10,.6); }
+}
+
+/* Respecte les personnes qui désactivent les animations */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* Lien "Mentions légales" dans le pied de page (toutes les pages) */
+.pied a { color: inherit; text-underline-offset: 3px; }
+.pied a:hover { color: var(--chene); }

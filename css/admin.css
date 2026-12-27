@@ -1,0 +1,243 @@
+/* =========================================================
+   BOISEANE — Espace admin / générateur d'annonces
+   ========================================================= */
+
+.admin {
+  min-height: 100vh;
+  padding: 8rem 5vw 5rem;
+  background: var(--creme);
+}
+
+/* ---------- Accès refusé ---------- */
+.refus { text-align: center; padding: 6rem 1rem; }
+.refus h1 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: 3rem;
+}
+.refus p { color: var(--noyer); margin: 1rem 0 2rem; }
+.refus .bouton { transition: color .5s; }
+
+/* ---------- Titre ---------- */
+.admin-titre { max-width: 1200px; margin: 0 auto 2.5rem; }
+.admin-titre h1 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  line-height: 1.05;
+}
+
+/* ---------- Formulaire + aperçu côte à côte ---------- */
+.generateur {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 3rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+.admin-form {
+  padding: 2.5rem;
+  background: #fffaf3;
+  border: 1px solid rgba(42,30,22,.08);
+  border-radius: 14px;
+}
+.admin-form h2,
+.mes-annonces h2 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.a-champ { display: block; margin-bottom: 1.2rem; }
+.a-champ > span {
+  display: block;
+  font-size: .82rem;
+  letter-spacing: .04em;
+  color: var(--noyer);
+  margin-bottom: .4rem;
+}
+.a-champ small { opacity: .65; }
+.a-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+.a-champ input,
+.a-champ select,
+.a-champ textarea {
+  width: 100%;
+  padding: .8rem 1rem;
+  font: inherit;
+  color: var(--ebene);
+  background: var(--creme);
+  border: 1px solid rgba(42,30,22,.15);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .3s, box-shadow .3s;
+}
+.a-champ textarea { resize: vertical; line-height: 1.6; }
+.a-champ input:focus,
+.a-champ select:focus,
+.a-champ textarea:focus {
+  border-color: var(--chene);
+  box-shadow: 0 0 0 3px rgba(176,125,79,.18);
+}
+.a-champ.invalide input { border-color: #b4452f; }
+
+/* Zone de dépôt des photos */
+.depot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .3rem;
+  padding: 1.8rem 1rem;
+  border: 1.5px dashed rgba(42,30,22,.25);
+  border-radius: 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color .3s, background .3s;
+}
+.depot input { display: none; }
+.depot strong { font-weight: 500; }
+.depot small { color: var(--noyer); opacity: .7; }
+.depot:hover,
+.depot.survol { border-color: var(--chene); background: rgba(176,125,79,.06); }
+
+/* Vignettes des photos ajoutées */
+.vignettes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: .6rem;
+  margin-top: .8rem;
+}
+.vignette {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  cursor: pointer;
+  animation: entrer .4s var(--transition);
+}
+.vignette:first-child { border-color: var(--chene); }
+.vignette img { width: 100%; height: 100%; object-fit: cover; }
+.vignette-badge {
+  position: absolute;
+  left: 4px; bottom: 4px;
+  padding: .1rem .4rem;
+  border-radius: 4px;
+  background: var(--chene);
+  color: var(--creme);
+  font-size: .62rem;
+}
+.vignette-suppr {
+  position: absolute;
+  top: 4px; right: 4px;
+  width: 22px; height: 22px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(20,14,10,.7);
+  color: #fff;
+  font-size: .9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+@keyframes entrer { from { opacity: 0; transform: scale(.9); } }
+
+/* Boutons */
+.a-actions { display: flex; gap: .8rem; margin-top: 1.5rem; }
+.a-bouton {
+  flex: 1;
+  padding: 1rem;
+  border: 0;
+  border-radius: 50px;
+  background: var(--ebene);
+  color: var(--creme);
+  font: inherit;
+  letter-spacing: .04em;
+  cursor: pointer;
+  transition: background .3s, transform .2s;
+}
+.a-bouton:hover { background: var(--noyer); }
+.a-bouton:active { transform: scale(.98); }
+.a-bouton--leger { flex: 0 0 auto; padding: 1rem 1.6rem; background: none; color: var(--ebene); border: 1px solid rgba(42,30,22,.25); }
+.a-bouton--leger:hover { background: var(--sable); }
+
+.a-message { margin-top: 1rem; font-size: .9rem; text-align: center; min-height: 1.4em; }
+.a-message.ok { color: #4d7a3a; }
+.a-message.ko { color: #b4452f; }
+
+/* ---------- Aperçu ---------- */
+.apercu { position: sticky; top: 6.5rem; }
+.apercu-label {
+  font-size: .75rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--chene);
+  margin-bottom: .8rem;
+}
+#apercu-carte .annonce { box-shadow: 0 25px 40px -25px rgba(90,59,38,.4); }
+
+/* ---------- Liste des annonces ---------- */
+.mes-annonces { max-width: 1200px; margin: 4rem auto 0; }
+#compteur { font-size: 1.2rem; color: var(--chene); }
+
+.ligne-annonce {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto;
+  align-items: center;
+  gap: 1.2rem;
+  padding: .8rem 1rem;
+  margin-bottom: .6rem;
+  background: #fffaf3;
+  border: 1px solid rgba(42,30,22,.08);
+  border-radius: 10px;
+  animation: entrer .4s var(--transition);
+}
+.ligne-annonce.en-edition { border-color: var(--chene); box-shadow: 0 0 0 3px rgba(176,125,79,.15); }
+.ligne-miniature {
+  width: 64px; height: 64px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: linear-gradient(150deg, #b98656, #4a2e1b);
+}
+.ligne-miniature img { width: 100%; height: 100%; object-fit: cover; }
+.ligne-titre { font-weight: 500; }
+.ligne-sous { font-size: .82rem; color: var(--noyer); opacity: .8; }
+
+.ligne-etat {
+  padding: .45rem .7rem;
+  font: inherit;
+  font-size: .82rem;
+  border: 1px solid rgba(42,30,22,.15);
+  border-radius: 6px;
+  background: var(--creme);
+  cursor: pointer;
+}
+.ligne-boutons { display: flex; gap: .4rem; }
+.ligne-boutons button {
+  padding: .45rem .9rem;
+  border: 1px solid rgba(42,30,22,.2);
+  border-radius: 50px;
+  background: none;
+  font: inherit;
+  font-size: .82rem;
+  cursor: pointer;
+  transition: background .3s, color .3s;
+}
+.ligne-boutons button:hover { background: var(--ebene); color: var(--creme); }
+.ligne-boutons .supprimer:hover { background: #b4452f; border-color: #b4452f; }
+
+.vide-admin { color: var(--noyer); font-style: italic; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 900px) {
+  .generateur { grid-template-columns: 1fr; }
+  .apercu { position: static; order: -1; max-width: 340px; }
+  .admin-form { padding: 1.5rem; }
+}
+@media (max-width: 600px) {
+  .a-duo { grid-template-columns: 1fr; gap: 0; }
+  .ligne-annonce { grid-template-columns: 56px 1fr; }
+  .ligne-etat, .ligne-boutons { grid-column: 1 / -1; }
+}

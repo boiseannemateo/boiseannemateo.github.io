@@ -1,0 +1,416 @@
+/* =========================================================
+   BOISEANE — Page "Logiciel" (2DS Lutherie / 2DS Ébénisterie)
+   ========================================================= */
+
+[hidden] { display: none !important; }
+
+.logiciels {
+  min-height: 100vh;
+  padding: 9rem 5vw 6rem;
+  background: radial-gradient(ellipse at 50% 0%, var(--creme) 0%, var(--sable) 100%);
+}
+
+/* ---------- Titre ---------- */
+.logiciels-titre { text-align: center; max-width: 700px; margin: 0 auto 4rem; }
+.logiciels-titre h1 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.logiciels-titre h1 em { color: var(--chene); }
+.logiciels-intro { color: var(--noyer); }
+
+body.charge .logiciels-titre .sur-titre { transition-delay: .4s; }
+body.charge .logiciels-titre h1         { transition-delay: .55s; }
+body.charge .logiciels-intro            { transition-delay: .7s; }
+
+/* ---------- Les deux cartes de choix ---------- */
+.choix {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.choix-carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 420px;
+  padding: 2.5rem;
+  border: 0;
+  border-radius: 14px;
+  font: inherit;
+  text-align: left;
+  color: var(--creme);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .6s var(--transition), box-shadow .6s, opacity .9s;
+}
+/* Fond bois (même technique que les panneaux de l'accueil) */
+.choix-carte::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    repeating-linear-gradient(175deg, rgba(0,0,0,.07) 0 2px, transparent 2px 15px),
+    repeating-linear-gradient(178deg, rgba(255,255,255,.05) 0 1px, transparent 1px 42px),
+    linear-gradient(150deg, var(--clair), var(--fonce));
+  transition: transform 1.2s var(--transition);
+}
+.choix-carte--lutherie    { --clair: #b98656; --fonce: #4a2e1b; }
+.choix-carte--ebenisterie { --clair: #7d5a40; --fonce: #261a12; transition-delay: .1s; }
+
+.choix-carte:hover,
+.choix-carte:focus-visible {
+  transform: translateY(-10px);
+  box-shadow: 0 30px 50px -25px rgba(42,30,22,.6);
+  outline: none;
+}
+.choix-carte:hover::before { transform: scale(1.06); }
+.choix-carte.visible:hover { transition-delay: 0s; }
+
+.choix-badge {
+  display: inline-block;
+  padding: .25rem .8rem;
+  border: 1px solid currentColor;
+  border-radius: 50px;
+  font-size: .8rem;
+  letter-spacing: .2em;
+}
+.choix-nom {
+  font-family: var(--police-titre);
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1;
+  margin: auto 0 .8rem;      /* pousse le nom vers le bas de la carte */
+}
+.choix-texte { opacity: .8; margin-bottom: 2rem; }
+
+.choix-ouvrir {
+  display: inline-flex;
+  align-items: center;
+  gap: .8rem;
+  font-size: .85rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.plus {
+  display: grid;
+  place-items: center;
+  width: 34px; height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  transition: transform .5s var(--transition), background .3s, color .3s;
+}
+.choix-carte:hover .plus { transform: rotate(90deg); background: var(--creme); color: var(--ebene); }
+
+/* ---------- Carte "En développement" ---------- */
+.choix-carte.en-dev { cursor: default; }
+.choix-carte.en-dev:hover { transform: none; box-shadow: none; }
+.choix-carte.en-dev:hover::before { transform: none; }
+
+/* Voile posé par-dessus toute la carte */
+.choix-voile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .8rem;
+  background: rgba(20,14,10,.55);
+  backdrop-filter: blur(2px);
+}
+.choix-statut {
+  padding: .6rem 1.4rem;
+  border: 1px solid #e9c79b;
+  border-radius: 50px;
+  color: #e9c79b;
+  font-size: .85rem;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  animation: respirer 2.5s ease-in-out infinite;
+}
+.choix-statut-texte {
+  font-family: var(--police-titre);
+  font-style: italic;
+  font-size: 1.3rem;
+  opacity: .85;
+}
+/* Le badge "En développement" pulse doucement */
+@keyframes respirer {
+  50% { opacity: .55; }
+}
+
+/* ---------- Pavé d'explication (gratuit / plans à l'échelle) ---------- */
+.philosophie {
+  max-width: 1100px;
+  margin: 6rem auto 0;
+  padding: 4rem clamp(1.5rem, 5vw, 4rem);
+  background: #fffaf3;
+  border: 1px solid rgba(42,30,22,.08);
+  border-radius: 14px;
+  text-align: center;
+}
+/* Deux pavés à la suite : moins d'espace entre eux */
+.philosophie + .philosophie { margin-top: 2rem; }
+.philosophie h2 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+/* Petit trait doré sous le titre */
+.philosophie h2::after {
+  content: "";
+  display: block;
+  width: 60px; height: 1px;
+  margin: 1.5rem auto 0;
+  background: var(--chene);
+}
+.philosophie-texte {
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--noyer);
+  line-height: 1.85;
+}
+.philosophie-texte p + p { margin-top: 1.2rem; }
+.philosophie strong { color: var(--ebene); font-weight: 500; }
+
+/* ---------- Vidéos de démonstration ---------- */
+.videos { max-width: 1100px; margin: 6rem auto 0; }
+.videos-titre { text-align: center; max-width: 640px; margin: 0 auto 2.5rem; }
+.videos-titre h2 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  line-height: 1.1;
+  margin-bottom: .8rem;
+}
+.videos-titre p:last-child { color: var(--noyer); }
+
+.videos-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+  gap: 1.8rem;
+}
+.video-carte {
+  background: #fffaf3;
+  border: 1px solid rgba(42,30,22,.08);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.video-cadre {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: var(--ebene);
+}
+.video-cadre iframe,
+.video-cadre video,
+.video-lancer img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+.video-cadre video { object-fit: contain; background: #000; }
+
+/* Bouton lecture (YouTube, avant chargement) */
+.video-lancer {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(150deg, var(--noyer), var(--ebene));
+}
+.video-play {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: var(--creme);
+  transform: translate(-50%, -50%);
+  transition: transform .4s var(--transition), background .3s;
+}
+.video-play::after {          /* le triangle */
+  content: "";
+  position: absolute;
+  top: 50%; left: 54%;
+  transform: translate(-50%, -50%);
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent var(--ebene);
+}
+.video-lancer:hover .video-play,
+.video-lancer:focus-visible .video-play { transform: translate(-50%, -50%) scale(1.1); background: var(--chene); }
+
+/* Vidéo pas encore disponible */
+.video-bientot {
+  background:
+    repeating-linear-gradient(172deg, rgba(0,0,0,.08) 0 2px, transparent 2px 14px),
+    linear-gradient(150deg, #7b5439, #3b2618);
+}
+.video-play--off { background: rgba(245,239,230,.25); top: 44%; }
+.video-play--off::after { border-left-color: rgba(245,239,230,.6); }
+.video-bientot-texte {
+  position: absolute;
+  left: 0; right: 0; bottom: 18%;
+  text-align: center;
+  font-size: .75rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(245,239,230,.75);
+}
+
+.video-infos { padding: 1.2rem 1.4rem 1.4rem; }
+.video-infos h3 {
+  font-family: var(--police-titre);
+  font-weight: 600;
+  font-size: 1.45rem;
+  line-height: 1.15;
+}
+.video-infos p { margin-top: .3rem; font-size: .9rem; color: var(--noyer); }
+
+/* ---------- Le volet de téléchargement ---------- */
+.volet-fond {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(20,14,10,.55);
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity .6s;
+}
+.volet-fond.ouvert { opacity: 1; }
+
+.volet {
+  position: fixed;
+  z-index: 90;
+  top: 50%; left: 50%;
+  width: min(620px, 100% - 2rem);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  transform: translate(-50%, -50%);
+  padding: 3rem;
+  border-radius: 14px;
+  color: var(--creme);
+  background:
+    repeating-linear-gradient(175deg, rgba(0,0,0,.07) 0 2px, transparent 2px 15px),
+    linear-gradient(150deg, var(--clair), var(--fonce));
+  /* Animation d'ouverture : le JS donne la forme de la carte de départ
+     dans --depart, puis on passe à "inset(0)" = volet entier */
+  clip-path: var(--depart, inset(0 round 14px));
+  transition: clip-path .75s var(--transition);
+}
+.volet.ouvert { clip-path: inset(0 round 14px); }
+.volet[data-logiciel="lutherie"]    { --clair: #b98656; --fonce: #4a2e1b; }
+.volet[data-logiciel="ebenisterie"] { --clair: #7d5a40; --fonce: #261a12; }
+
+/* Le contenu apparaît une fois le volet ouvert */
+.volet-contenu > * {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: opacity .5s, transform .5s var(--transition);
+}
+.volet.ouvert .volet-contenu > * { opacity: 1; transform: none; }
+.volet.ouvert .volet-contenu > *:nth-child(1) { transition-delay: .35s; }
+.volet.ouvert .volet-contenu > *:nth-child(2) { transition-delay: .42s; }
+.volet.ouvert .volet-contenu > *:nth-child(3) { transition-delay: .49s; }
+.volet.ouvert .volet-contenu > *:nth-child(4) { transition-delay: .56s; }
+.volet.ouvert .volet-contenu > *:nth-child(5) { transition-delay: .63s; }
+.volet.ouvert .volet-contenu > *:nth-child(6) { transition-delay: .7s; }
+
+.volet-fermer {
+  position: absolute;
+  top: 1rem; right: 1rem;
+  width: 40px; height: 40px;
+  border: 1px solid rgba(245,239,230,.4);
+  border-radius: 50%;
+  background: none;
+  color: var(--creme);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform .4s var(--transition), background .3s;
+}
+.volet-fermer:hover { transform: rotate(90deg); background: rgba(245,239,230,.12); }
+
+.volet-entete h2 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2.4rem, 6vw, 3.4rem);
+  line-height: 1;
+  margin-top: 1rem;
+}
+.volet-version { font-size: .85rem; opacity: .7; margin: .4rem 0 1.5rem; }
+.volet-description { opacity: .9; margin-bottom: 1.2rem; }
+
+.volet-points { list-style: none; margin-bottom: 2rem; }
+.volet-points li { padding: .4rem 0 .4rem 1.6rem; position: relative; }
+.volet-points li::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 1rem;
+  width: 10px; height: 1px;
+  background: #e9c79b;
+}
+
+/* Bouton de téléchargement, avec barre de progression */
+.telecharger {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.1rem 1.6rem;
+  margin-top: .5rem;
+  border-radius: 50px;
+  background: var(--creme);
+  color: var(--ebene);
+  font-weight: 500;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform .2s;
+}
+.telecharger:active { transform: scale(.98); }
+.telecharger-taille { font-size: .8rem; opacity: .6; font-weight: 400; }
+.telecharger-barre {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #e9c79b;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.telecharger.en-cours .telecharger-barre {
+  transform: scaleX(1);
+  transition: transform 1.6s var(--transition);
+}
+.telecharger.termine { background: #e9c79b; }
+
+.volet-config { font-size: .78rem; opacity: .6; margin-top: 1rem; }
+
+/* Aide "écran bleu de Windows" sous le bouton */
+.volet-aide { margin-top: 1rem; font-size: .8rem; line-height: 1.6; }
+.volet-aide summary { cursor: pointer; opacity: .75; text-decoration: underline; text-underline-offset: 3px; }
+.volet-aide summary:hover { opacity: 1; }
+.volet-aide p { margin-top: .6rem; opacity: .85; }
+
+/* Empêche la page de défiler derrière le volet */
+body.volet-actif { overflow: hidden; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 760px) {
+  .choix { grid-template-columns: 1fr; }
+  .choix-carte { min-height: 300px; padding: 2rem; }
+  .volet { padding: 2.5rem 1.5rem 2rem; }
+}

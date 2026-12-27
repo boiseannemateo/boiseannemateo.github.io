@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logiciels 2DS — Boiseane</title>
+  <meta name="description" content="Les logiciels 2DS Lutherie et 2DS Ébénisterie par Boiseane : téléchargement direct.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/logiciel.css">
+</head>
+<body>
+
+  <div class="rideau" aria-hidden="true"></div>
+
+  <!-- ========== EN-TÊTE (identique aux autres pages) ========== -->
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="vente.html">Vente</a>
+      <a href="logiciel.html" class="actif">Logiciel</a>
+    </nav>
+  </header>
+
+  <main class="logiciels">
+
+    <!-- ===== Titre de la page ===== -->
+    <header class="logiciels-titre">
+      <p class="sur-titre apparait">Outils numériques</p>
+      <h1 class="apparait">Les logiciels <em>2DS</em></h1>
+      <p class="logiciels-intro apparait">Deux logiciels pensés à l'atelier, pour concevoir et préparer vos projets. Choisissez le vôtre.</p>
+    </header>
+
+    <!-- ===== Les deux choix =====
+         data-logiciel="..." fait le lien avec les infos dans js/logiciel.js -->
+    <div class="choix">
+      <button class="choix-carte choix-carte--lutherie revele" data-logiciel="lutherie">
+        <span class="choix-badge">2DS</span>
+        <span class="choix-nom">Lutherie</span>
+        <span class="choix-texte">Pour la conception d'instruments.</span>
+        <span class="choix-ouvrir">Télécharger <span class="plus">+</span></span>
+      </button>
+
+      <!-- "en-dev" = logiciel pas encore disponible : la carte ne s'ouvre pas.
+           Pour réactiver le téléchargement : enlève la classe "en-dev",
+           l'attribut aria-disabled, le bloc "choix-voile", et remets la ligne
+           <span class="choix-ouvrir">Télécharger <span class="plus">+</span></span> -->
+      <button class="choix-carte choix-carte--ebenisterie en-dev revele" data-logiciel="ebenisterie" aria-disabled="true">
+        <span class="choix-badge">2DS</span>
+        <span class="choix-nom">Ébénisterie</span>
+        <span class="choix-texte">Pour la conception de mobilier et d'objets.</span>
+        <span class="choix-voile">
+          <span class="choix-statut">En développement</span>
+          <span class="choix-statut-texte">Bientôt disponible</span>
+        </span>
+      </button>
+    </div>
+
+    <!-- ===== Vidéos de démonstration =====
+         Les vidéos se règlent dans js/logiciel-videos.js -->
+    <section class="videos">
+      <header class="videos-titre revele">
+        <p class="sur-titre">En images</p>
+        <h2>Le logiciel en action</h2>
+        <p>Quelques minutes de vidéo pour voir comment ça marche, avant même de l'installer.</p>
+      </header>
+      <div class="videos-grille"></div>
+    </section>
+
+    <!-- ===== Pavé d'explication ===== -->
+    <section class="philosophie revele">
+      <p class="sur-titre">Gratuits, et pensés pour vous</p>
+      <h2>Le plan à l'échelle, enfin accessible</h2>
+      <div class="philosophie-texte">
+        <p>Les logiciels 2DS sont <strong>entièrement gratuits</strong>. Pas d'abonnement, pas de version limitée, pas de mauvaise surprise : vous les téléchargez, vous les installez, et ils sont à vous.</p>
+        <p>Ils sont nés d'un constat simple : les grands logiciels de conception sont souvent chers, lourds et longs à apprendre. Pour l'amateur passionné comme pour l'artisan, dessiner un plan juste ne devrait pas demander des semaines de formation ni un budget démesuré.</p>
+        <p>2DS propose une autre approche, <strong>plus abordable et plus intuitive</strong>, pour réaliser des plans à l'échelle sans prise de tête. Vous vous concentrez sur l'essentiel, les proportions, les cotes et les assemblages, et vous passez plus vite du dessin à l'établi.</p>
+      </div>
+    </section>
+
+    <!-- ===== Pavé n°2 : plans préfaits ===== -->
+    <section class="philosophie revele">
+      <p class="sur-titre">Gagnez du temps</p>
+      <h2>Des plans prêts à l'emploi</h2>
+      <div class="philosophie-texte">
+        <p>Pourquoi repartir d'une feuille blanche ? Les logiciels 2DS intègrent une <strong>bibliothèque de plans préfaits</strong>, à copier-coller directement dans votre projet. Vous partez d'une base solide, vous l'ajustez à vos envies, et vous avancez beaucoup plus vite.</p>
+        <p>C'est tout particulièrement vrai avec <strong>2DS Lutherie</strong>. Le logiciel embarque déjà <strong>les dimensions de nombreux instruments</strong> : plus besoin de chercher des cotes éparpillées ou de tout redessiner à la main. Les mesures de référence sont là, prêtes à servir de point de départ.</p>
+        <p>Vous gardez toute votre liberté de création, mais sans perdre de temps sur ce qui a déjà été fait. Le temps gagné, vous le consacrez à ce qui compte vraiment : le choix du bois, le geste juste et le son de l'instrument.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>© <span id="annee"></span> Boiseane — Travail du bois, Sud de la France · <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <!-- ===== Le volet de téléchargement =====
+       Il est caché au départ. Le JS le fait "sortir" de la carte cliquée
+       et remplit son contenu selon le logiciel choisi. -->
+  <div class="volet-fond" hidden></div>
+  <div class="volet" role="dialog" aria-modal="true" aria-labelledby="volet-titre" hidden>
+    <button class="volet-fermer" aria-label="Fermer">×</button>
+
+    <div class="volet-contenu">
+      <div class="volet-entete">
+        <span class="choix-badge">2DS</span>
+        <h2 id="volet-titre"></h2>
+        <p class="volet-version"></p>
+      </div>
+
+      <p class="volet-description"></p>
+      <ul class="volet-points"></ul>
+
+      <!-- Le bouton de téléchargement (le JS met le bon lien dedans) -->
+      <a class="telecharger" href="#" download>
+        <span class="telecharger-texte">Télécharger</span>
+        <span class="telecharger-taille"></span>
+        <span class="telecharger-barre"></span>
+      </a>
+
+      <p class="volet-config"></p>
+
+      <!-- Explication de l'écran bleu de Windows (logiciel non signé) -->
+      <details class="volet-aide">
+        <summary>Windows affiche « Windows a protégé votre ordinateur » ?</summary>
+        <p>C'est normal : Windows affiche cet avertissement pour les logiciels indépendants qui ne possèdent pas de signature payante. Cliquez sur <strong>Informations complémentaires</strong>, puis sur <strong>Exécuter quand même</strong>.</p>
+      </details>
+    </div>
+  </div>
+
+  <!-- logiciel-videos.js avant main.js : ses cartes ".revele" doivent exister
+       quand main.js prépare les animations d'apparition -->
+  <script src="js/logiciel-videos.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/logiciel.js"></script>
+</body>
+</html>

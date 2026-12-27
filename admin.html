@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace admin — Boiseane</title>
+  <!-- Cette page ne doit pas apparaître sur Google -->
+  <meta name="robots" content="noindex, nofollow">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/annonces.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <div class="rideau" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="vente.html">Vente</a>
+      <a href="logiciel.html">Logiciel</a>
+    </nav>
+  </header>
+
+  <main class="admin">
+
+    <!-- ===== Accès refusé (si on n'est pas admin) ===== -->
+    <section class="refus" hidden>
+      <h1>Accès réservé</h1>
+      <p>Cette page est réservée à l'administrateur du site.</p>
+      <a href="compte.html" class="bouton">Se connecter</a>
+    </section>
+
+    <!-- ===== L'espace admin ===== -->
+    <div class="espace" hidden>
+      <header class="admin-titre">
+        <p class="sur-titre">Espace admin</p>
+        <h1>Générateur d'annonces</h1>
+      </header>
+
+      <div class="generateur">
+
+        <!-- ---------- Formulaire ---------- -->
+        <form id="form-annonce" class="admin-form" novalidate>
+          <h2 id="titre-form">Nouvelle annonce</h2>
+
+          <label class="a-champ">
+            <span>Titre *</span>
+            <input type="text" name="titre" maxlength="80" placeholder="Ex : Guitare folk en noyer" required>
+          </label>
+
+          <div class="a-duo">
+            <label class="a-champ">
+              <span>Catégorie</span>
+              <select name="categorie">
+                <option value="instrument">Instrument</option>
+                <option value="mobilier">Mobilier</option>
+                <option value="objet">Objet</option>
+              </select>
+            </label>
+            <label class="a-champ">
+              <span>Prix (€)</span>
+              <input type="number" name="prix" min="0" step="0.01" placeholder="Vide = sur demande">
+            </label>
+          </div>
+
+          <div class="a-duo">
+            <label class="a-champ">
+              <span>Essence de bois</span>
+              <input type="text" name="essence" maxlength="60" placeholder="Ex : Noyer et épicéa">
+            </label>
+            <label class="a-champ">
+              <span>Dimensions</span>
+              <input type="text" name="dimensions" maxlength="60" placeholder="Ex : 102 × 38 × 12 cm">
+            </label>
+          </div>
+
+          <label class="a-champ">
+            <span>Description</span>
+            <textarea name="description" rows="6" maxlength="2000" placeholder="Racontez la pièce : le bois, la fabrication, les détails..."></textarea>
+          </label>
+
+          <label class="a-champ">
+            <span>État</span>
+            <select name="etat">
+              <option value="disponible">Disponible</option>
+              <option value="reserve">Réservé</option>
+              <option value="vendu">Vendu</option>
+            </select>
+          </label>
+
+          <label class="a-champ">
+            <span>Lien de l'annonce Leboncoin <small>(vide = bouton « Je suis intéressé » par e-mail)</small></span>
+            <input type="url" name="leboncoin" placeholder="https://www.leboncoin.fr/ad/...">
+          </label>
+
+          <!-- Photos : clic ou glisser-déposer -->
+          <div class="a-champ">
+            <span>Photos <small>(la première est la photo principale)</small></span>
+            <label class="depot" id="depot">
+              <input type="file" accept="image/*" multiple id="input-photos">
+              <strong>Ajouter des photos</strong>
+              <small>Cliquez ou glissez vos images ici</small>
+            </label>
+            <div class="vignettes" id="vignettes"></div>
+          </div>
+
+          <div class="a-actions">
+            <button type="submit" class="a-bouton" id="bouton-publier">Publier l'annonce</button>
+            <button type="button" class="a-bouton a-bouton--leger" id="bouton-annuler" hidden>Annuler</button>
+          </div>
+          <p class="a-message" role="alert"></p>
+        </form>
+
+        <!-- ---------- Aperçu en direct ---------- -->
+        <aside class="apercu">
+          <p class="apercu-label">Aperçu en direct</p>
+          <div id="apercu-carte"></div>
+        </aside>
+      </div>
+
+      <!-- ---------- Liste des annonces existantes ---------- -->
+      <section class="mes-annonces">
+        <h2>Mes annonces <span id="compteur"></span></h2>
+        <div id="liste-annonces"></div>
+        <p class="vide-admin" hidden>Aucune annonce pour le moment.</p>
+      </section>
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/annonces.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

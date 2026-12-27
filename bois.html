@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Spécificités du bois — Boiseane</title>
+  <meta name="description" content="Quel bois choisir ? Les essences pour la lutherie, les meubles d'intérieur et d'extérieur, les bois faciles à travailler et les bois alimentaires.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/bois.css">
+</head>
+<body>
+
+  <div class="rideau" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="vente.html">Vente</a>
+      <a href="logiciel.html">Logiciel</a>
+    </nav>
+  </header>
+
+  <main class="bois">
+    <header class="bois-titre">
+      <p class="sur-titre apparait">Connaître la matière</p>
+      <h1 class="apparait">Spécificités du bois</h1>
+      <p class="bois-intro apparait">Chaque essence a son caractère : sa couleur, sa dureté, sa façon de vibrer ou de vieillir. Choisissez un usage pour découvrir les bois qui lui conviennent.</p>
+    </header>
+
+    <!-- Les onglets sont créés par js/bois.js -->
+    <nav class="onglets apparait" aria-label="Usages du bois"></nav>
+
+    <div class="bois-recherche apparait">
+      <input type="search" id="recherche-bois" placeholder="Rechercher un bois ou un usage (ex : olivier, terrasse, violon…)" aria-label="Rechercher un bois">
+      <span class="bois-compteur"></span>
+    </div>
+
+    <p class="branche-intro" aria-live="polite"></p>
+
+    <!-- Encadré "Meilleur rapport qualité/prix" (rempli par js/bois.js) -->
+    <aside class="bon-plan" hidden></aside>
+
+    <!-- Les fiches des essences sont créées par js/bois.js -->
+    <div class="grille-bois"></div>
+
+    <p class="bois-note">Les densités sont des valeurs moyennes pour du bois sec : elles varient d'un arbre à l'autre selon la région et la croissance.</p>
+  </main>
+
+  <footer class="pied">
+    <p>© <span id="annee"></span> Boiseane — Travail du bois, Sud de la France · <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/bois.js"></script>
+</body>
+</html>

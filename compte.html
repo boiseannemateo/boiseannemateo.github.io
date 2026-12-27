@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon compte — Boiseane</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Le style commun du site + le style propre à cette page -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/compte.css">
+</head>
+<body>
+
+  <div class="rideau" aria-hidden="true"></div>
+
+  <!-- ========== EN-TÊTE (identique aux autres pages) ========== -->
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="vente.html">Vente</a>
+      <a href="logiciel.html">Logiciel</a>
+    </nav>
+  </header>
+
+  <main class="compte">
+
+    <!-- ===== Côté gauche : panneau décoratif ===== -->
+    <aside class="compte-visuel">
+      <div class="compte-visuel-texte apparait">
+        <p class="sur-titre">Espace client</p>
+        <h1>Boiseane</h1>
+        <p class="compte-visuel-metier">Lutherie &amp; Ébénisterie</p>
+        <p>Suivez vos commandes, retrouvez vos plans et accédez au logiciel.</p>
+      </div>
+    </aside>
+
+    <!-- ===== Côté droit : la boîte de connexion / inscription ===== -->
+    <section class="compte-boite apparait">
+
+      <!-- Onglets. Le petit trait ".onglet-trait" glisse sous l'onglet actif -->
+      <div class="onglets" role="tablist">
+        <button class="onglet actif" data-onglet="connexion" role="tab" aria-selected="true">Connexion</button>
+        <button class="onglet" data-onglet="inscription" role="tab" aria-selected="false">Inscription</button>
+        <span class="onglet-trait"></span>
+      </div>
+
+      <!-- Les deux formulaires sont côte à côte, on fait glisser l'ensemble -->
+      <div class="formulaires">
+        <div class="formulaires-piste">
+
+          <!-- ---------- CONNEXION ---------- -->
+          <form id="form-connexion" class="formulaire" novalidate>
+            <h2>Bon retour parmi nous</h2>
+
+            <div class="champ">
+              <input type="email" id="co-email" name="email" placeholder=" " autocomplete="email" required>
+              <label for="co-email">Adresse e-mail</label>
+              <small class="erreur"></small>
+            </div>
+
+            <div class="champ">
+              <input type="password" id="co-mdp" name="mdp" placeholder=" " autocomplete="current-password" required>
+              <label for="co-mdp">Mot de passe</label>
+              <button type="button" class="voir-mdp" aria-label="Afficher le mot de passe">Voir</button>
+              <small class="erreur"></small>
+            </div>
+
+            <div class="ligne-options">
+              <label class="case">
+                <input type="checkbox" name="souvenir"> <span>Se souvenir de moi</span>
+              </label>
+              <a href="#" class="lien-discret" id="mdp-oublie">Mot de passe oublié ?</a>
+            </div>
+
+            <button type="submit" class="bouton-plein">
+              <span class="texte-bouton">Se connecter</span>
+              <span class="chargement" aria-hidden="true"></span>
+            </button>
+
+            <p class="message-form" role="alert"></p>
+          </form>
+
+          <!-- ---------- INSCRIPTION ---------- -->
+          <form id="form-inscription" class="formulaire" novalidate>
+            <h2>Créer un compte</h2>
+
+            <div class="champs-duo">
+              <div class="champ">
+                <input type="text" id="in-prenom" name="prenom" placeholder=" " autocomplete="given-name" required>
+                <label for="in-prenom">Prénom</label>
+                <small class="erreur"></small>
+              </div>
+              <div class="champ">
+                <input type="text" id="in-nom" name="nom" placeholder=" " autocomplete="family-name" required>
+                <label for="in-nom">Nom</label>
+                <small class="erreur"></small>
+              </div>
+            </div>
+
+            <div class="champ">
+              <input type="email" id="in-email" name="email" placeholder=" " autocomplete="email" required>
+              <label for="in-email">Adresse e-mail</label>
+              <small class="erreur"></small>
+            </div>
+
+            <div class="champ">
+              <input type="password" id="in-mdp" name="mdp" placeholder=" " autocomplete="new-password" required>
+              <label for="in-mdp">Mot de passe</label>
+              <button type="button" class="voir-mdp" aria-label="Afficher le mot de passe">Voir</button>
+              <small class="erreur"></small>
+              <!-- Jauge de solidité du mot de passe -->
+              <div class="jauge"><span></span></div>
+              <small class="jauge-texte"></small>
+            </div>
+
+            <div class="champ">
+              <input type="password" id="in-mdp2" name="mdp2" placeholder=" " autocomplete="new-password" required>
+              <label for="in-mdp2">Confirmer le mot de passe</label>
+              <small class="erreur"></small>
+            </div>
+
+            <label class="case">
+              <input type="checkbox" name="cgu" id="in-cgu">
+              <span>J'accepte les conditions d'utilisation</span>
+            </label>
+            <small class="erreur erreur-cgu"></small>
+
+            <button type="submit" class="bouton-plein">
+              <span class="texte-bouton">Créer mon compte</span>
+              <span class="chargement" aria-hidden="true"></span>
+            </button>
+
+            <p class="message-form" role="alert"></p>
+          </form>
+
+        </div>
+      </div>
+
+      <!-- ---------- ÉCRAN "CONNECTÉ" (caché au départ) ---------- -->
+      <div class="connecte" hidden>
+        <div class="connecte-avatar" id="avatar"></div>
+        <h2>Bonjour <span id="nom-connecte"></span> !</h2>
+        <p>Vous êtes connecté à votre espace Boiseane.</p>
+        <!-- Visible uniquement pour l'admin -->
+        <a href="admin.html" class="bouton-plein bouton-admin" id="lien-admin" hidden>Espace admin · Annonces</a>
+        <button type="button" class="bouton-plein" id="deconnexion">
+          <span class="texte-bouton">Se déconnecter</span>
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="js/main.js"></script>
+  <script src="js/annonces.js"></script>
+  <script src="js/compte.js"></script>
+</body>
+</html>

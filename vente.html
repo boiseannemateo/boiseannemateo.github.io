@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vente — Boiseane</title>
+  <meta name="description" content="Instruments, mobilier et objets en bois façonnés à la main par Boiseane, à vendre.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/annonces.css">
+  <link rel="stylesheet" href="css/vente.css">
+</head>
+<body>
+
+  <div class="rideau" aria-hidden="true"></div>
+
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <nav class="menu">
+      <a href="index.html">Accueil</a>
+      <a href="vente.html" class="actif">Vente</a>
+      <a href="logiciel.html">Logiciel</a>
+    </nav>
+  </header>
+
+  <main class="vente">
+    <header class="vente-titre">
+      <p class="sur-titre apparait">Sorties de l'atelier</p>
+      <h1 class="apparait">Pièces à vendre</h1>
+      <p class="vente-intro apparait">Instruments, mobilier et objets, chacun façonné à la main. Pièces uniques, souvent disponibles en un seul exemplaire.</p>
+      <p class="vente-lbc apparait">Les ventes se font via Leboncoin : cliquez sur une pièce pour voir son annonce.</p>
+      <!-- Le lien se règle dans js/annonces.js (PROFIL_LEBONCOIN) -->
+      <a class="lien-profil apparait" href="#" target="_blank" rel="noopener noreferrer" hidden>Toutes mes annonces sur Leboncoin ↗</a>
+    </header>
+
+    <!-- Filtres par catégorie -->
+    <div class="filtres apparait" role="tablist">
+      <button class="filtre actif" data-filtre="tout">Tout</button>
+      <button class="filtre" data-filtre="instrument">Instruments</button>
+      <button class="filtre" data-filtre="mobilier">Mobilier</button>
+      <button class="filtre" data-filtre="objet">Objets</button>
+    </div>
+
+    <!-- Les annonces sont ajoutées ici par js/vente.js -->
+    <div class="grille-annonces"></div>
+
+    <p class="vide" hidden>Aucune pièce disponible pour le moment. Revenez bientôt !</p>
+  </main>
+
+  <footer class="pied">
+    <p>© <span id="annee"></span> Boiseane — Travail du bois, Sud de la France · <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <!-- ===== Fiche détaillée d'une annonce ===== -->
+  <div class="fiche-fond" hidden></div>
+  <div class="fiche" role="dialog" aria-modal="true" aria-labelledby="fiche-titre" hidden>
+    <button class="fiche-fermer" aria-label="Fermer">×</button>
+
+    <div class="fiche-galerie">
+      <div class="fiche-photo"></div>
+      <div class="fiche-miniatures"></div>
+    </div>
+
+    <div class="fiche-infos">
+      <span class="annonce-cat" id="fiche-cat"></span>
+      <h2 id="fiche-titre"></h2>
+      <p class="fiche-prix" id="fiche-prix"></p>
+      <dl class="fiche-details" id="fiche-details"></dl>
+      <p class="fiche-description" id="fiche-description"></p>
+      <a class="fiche-contact" id="fiche-contact" href="#">Je suis intéressé</a>
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script src="js/annonces.js"></script>
+  <script src="js/vente.js"></script>
+</body>
+</html>

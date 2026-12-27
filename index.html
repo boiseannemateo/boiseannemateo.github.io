@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boiseane — Lutherie &amp; Ébénisterie dans le Sud de la France</title>
+  <meta name="description" content="Boiseane, lutherie et ébénisterie dans le Sud de la France : instruments, mobilier et créations sur mesure en bois massif.">
+
+  <!-- Polices Google : une élégante pour les titres, une simple pour le texte -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Notre feuille de style -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Rideau de transition entre les pages (animé en JS) -->
+  <div class="rideau" aria-hidden="true"></div>
+
+  <!-- ========== EN-TÊTE / MENU ========== -->
+  <header class="entete">
+    <a href="index.html" class="logo">Boiseane</a>
+
+    <!-- Bouton burger (visible seulement sur mobile) -->
+    <button class="burger" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+
+    <nav class="menu">
+      <a href="index.html" class="actif">Accueil</a>
+      <a href="vente.html">Vente</a>
+      <a href="logiciel.html">Logiciel</a>
+    </nav>
+  </header>
+
+  <!-- ========== HÉROS (le grand bandeau d'entrée) ========== -->
+  <section class="heros">
+    <!-- Veines de bois dessinées en SVG, animées en CSS -->
+    <svg class="veines" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0,120 C300,80 500,180 800,130 S1100,90 1200,140" />
+      <path d="M0,220 C250,190 550,280 850,220 S1100,200 1200,240" />
+      <path d="M0,330 C350,300 450,400 750,340 S1050,310 1200,350" />
+      <path d="M0,450 C200,420 600,520 900,450 S1100,430 1200,470" />
+      <path d="M0,560 C300,530 500,630 800,570 S1100,540 1200,580" />
+      <path d="M0,680 C250,650 550,740 850,680 S1100,660 1200,700" />
+    </svg>
+
+    <div class="heros-contenu">
+      <p class="sur-titre apparait">Artisan du bois · Sud de la France</p>
+      <!-- Le JS découpe ce titre en lettres pour les faire apparaître une par une -->
+      <h1>
+        <span class="titre-anime">Boiseane</span>
+        <span class="titre-metier apparait">Lutherie &amp; Ébénisterie</span>
+      </h1>
+      <p class="accroche apparait">Des pièces en bois massif, façonnées à la main,<br>pensées pour durer.</p>
+      <a href="vente.html" class="bouton apparait">Découvrir la boutique</a>
+    </div>
+
+    <div class="defiler" aria-hidden="true">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ========== ENTRÉES VERS LES AUTRES PAGES ==========
+       Un grand panneau par catégorie.
+       Pour mettre une photo : ajoute style="--image: url('images/ma-photo.jpg')"
+       sur la balise <a class="panneau ...">. Sans photo, un fond bois s'affiche. -->
+  <section class="entrees">
+    <h2 class="titre-section revele">Entrez dans l'atelier</h2>
+  </section>
+
+  <a href="vente.html" class="panneau panneau--chene">
+    <div class="panneau-fond"></div>
+    <div class="panneau-overlay"></div>
+    <div class="panneau-contenu revele">
+      <span class="panneau-num">01</span>
+      <h3>Vente</h3>
+      <p>objet, instrument de musique, pièces uniques . Un aperçu de ce qui sort de l'atelier.</p>
+      <span class="panneau-lien">Découvrir <span class="fleche">→</span></span>
+    </div>
+  </a>
+
+  <a href="plans.html" class="panneau panneau--noyer panneau--droite">
+    <div class="panneau-fond"></div>
+    <div class="panneau-overlay"></div>
+    <div class="panneau-contenu revele">
+      <span class="panneau-num">02</span>
+      <h3>Plans</h3>
+      <p>Des plans détaillés pour fabriquer vous-même vos objets en bois.</p>
+      <span class="panneau-lien">Voir les plans <span class="fleche">→</span></span>
+    </div>
+  </a>
+
+  <a href="logiciel.html" class="panneau panneau--olivier">
+    <div class="panneau-fond"></div>
+    <div class="panneau-overlay"></div>
+    <div class="panneau-contenu revele">
+      <span class="panneau-num">03</span>
+      <h3>Logiciel</h3>
+      <p>L'outil numérique pour concevoir et préparer vos projets bois.</p>
+      <span class="panneau-lien">Découvrir le logiciel <span class="fleche">→</span></span>
+    </div>
+  </a>
+
+  <a href="bois.html" class="panneau panneau--chataignier panneau--droite">
+    <div class="panneau-fond"></div>
+    <div class="panneau-overlay"></div>
+    <div class="panneau-contenu revele">
+      <span class="panneau-num">04</span>
+      <h3>Spécificités du bois</h3>
+      <p>Chêne, noyer, olivier, châtaignier… Les essences, leurs qualités et leurs usages.</p>
+      <span class="panneau-lien">Explorer les essences <span class="fleche">→</span></span>
+    </div>
+  </a>
+
+  <!-- ========== CITATION ========== -->
+  <section class="citation revele">
+    <p class="presentation">Passionné par le travail du bois et la noblesse de la matière depuis 2020, j'évolue à la croisée de l'ébénisterie et de la lutherie, avec une dévotion toute particulière et prioritaire pour la création d'instruments, mettant ainsi l'exigence de l'artisanat au service de l'émotion musicale.</p>
+    <blockquote>« Chaque planche a son histoire. Mon travail, c'est de la révéler. »</blockquote>
+  </section>
+
+  <!-- ========== PIED DE PAGE ========== -->
+  <footer class="pied">
+    <p>© <span id="annee"></span> Boiseane — Travail du bois, Sud de la France · <a href="mentions-legales.html">Mentions légales</a></p>
+  </footer>
+
+  <!-- Notre script (en bas pour que la page s'affiche d'abord) -->
+  <script src="js/main.js"></script>
+</body>
+</html>

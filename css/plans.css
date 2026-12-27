@@ -1,0 +1,88 @@
+/* =========================================================
+   BOISEANE — Page "Plans"
+   ========================================================= */
+
+.plans {
+  min-height: 100vh;
+  padding: 9rem 5vw 6rem;
+  background: radial-gradient(ellipse at 50% 0%, var(--creme) 0%, var(--sable) 100%);
+}
+
+/* ---------- Titre ---------- */
+.plans-titre { text-align: center; max-width: 700px; margin: 0 auto 3.5rem; }
+.plans-titre h1 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(2.8rem, 7vw, 5rem);
+  line-height: 1.05;
+  margin-bottom: 1rem;
+}
+.plans-intro { color: var(--noyer); }
+
+body.charge .plans-titre .sur-titre { transition-delay: .4s; }
+body.charge .plans-titre h1         { transition-delay: .55s; }
+body.charge .plans-intro            { transition-delay: .7s; }
+body.charge .plans-vide             { transition-delay: .9s; }
+
+/* ---------- Bloc "aucun plan" ---------- */
+.plans-vide {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+  text-align: center;
+  background: #fffaf3;
+  border: 1px dashed rgba(42,30,22,.25);
+  border-radius: 14px;
+}
+.plans-vide h2 {
+  font-family: var(--police-titre);
+  font-weight: 500;
+  font-size: clamp(1.7rem, 4vw, 2.3rem);
+  line-height: 1.15;
+  margin-bottom: .6rem;
+}
+.plans-vide p { color: var(--noyer); }
+
+/* Petit dessin façon plan technique, qui se trace tout seul */
+.plans-dessin {
+  width: 160px;
+  margin: 0 auto 1.8rem;
+  display: block;
+  fill: none;
+  stroke: var(--chene);
+  stroke-width: 1.5;
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+}
+body.charge .plans-dessin { animation: tracer 2.4s 1.1s var(--transition) forwards; }
+.plans-dessin .pointille { stroke-dasharray: 4 4; stroke-dashoffset: 0; opacity: .6; }
+.plans-dessin .cote { stroke-width: 1; opacity: .7; }
+@keyframes tracer { to { stroke-dashoffset: 0; } }
+
+/* ---------- Boutons ---------- */
+.plans-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .8rem;
+  margin-top: 2rem;
+}
+.plans-bouton {
+  padding: .8rem 1.6rem;
+  border: 1px solid var(--ebene);
+  border-radius: 50px;
+  background: var(--ebene);
+  color: var(--creme);
+  font-size: .9rem;
+  letter-spacing: .04em;
+  transition: background .3s, color .3s;
+}
+.plans-bouton:hover { background: var(--noyer); border-color: var(--noyer); }
+.plans-bouton--leger { background: none; color: var(--ebene); }
+.plans-bouton--leger:hover { background: var(--ebene); color: var(--creme); }
+
+/* Pour ceux qui préfèrent moins d'animations */
+@media (prefers-reduced-motion: reduce) {
+  .plans-dessin { stroke-dashoffset: 0; }
+  body.charge .plans-dessin { animation: none; }
+}
