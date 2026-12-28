@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.html
+Disallow: /compte.html
+
+Sitemap: https://boiseannemateo.github.io/sitemap.xml
